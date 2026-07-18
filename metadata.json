@@ -1,0 +1,6 @@
+{
+  "name": "Bundle Builder",
+  "description": "A high-fidelity multi-step security system bundle builder with a live review panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
