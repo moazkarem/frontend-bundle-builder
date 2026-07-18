@@ -1,9 +1,9 @@
 import { Activity } from "lucide-react";
 
-import { ProductCard } from "../product-card/ProductCard";
-import { products } from "../../data/products";
+import { ProductCard } from "../product-card";
+import { getProductsByStep } from "../../data/products";
 import { SelectedItem } from "../../types";
-import { AccordionStep } from "../AccordionStep";
+import { AccordionStep } from "../accordion-step";
 
 interface SensorsStepProps {
   isOpen: boolean;
@@ -39,19 +39,17 @@ export function SensorsStep({
       onNext={onNext}
     >
       <div className="flex flex-wrap gap-4 mt-3 justify-center">
-        {products
-          .filter((p) => p.stepId === 3)
-          .map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              selectedItems={selectedItems}
-              activeVariantId="none"
-              onActiveVariantChange={() => {}}
-              onUpdateQuantity={onUpdateQuantity}
-              className="w-full sm:w-[calc(50%-8px)] md:w-[calc(33.33%-11px)] lg:w-[calc(50%-8px)] xl:w-[calc(50%-8px)]"
-            />
-          ))}
+        {getProductsByStep(3).map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            selectedItems={selectedItems}
+            activeVariantId="none"
+            onActiveVariantChange={() => {}}
+            onUpdateQuantity={onUpdateQuantity}
+            className="w-full sm:w-[calc(50%-8px)] md:w-[calc(33.33%-11px)] lg:w-[calc(50%-8px)] xl:w-[calc(50%-8px)]"
+          />
+        ))}
       </div>
     </AccordionStep>
   );

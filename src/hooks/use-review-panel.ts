@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { SelectedItem } from "../types";
-import { products } from "../data/products";
+import { products, getItemPrice } from "../data/products";
 
 import img1 from "../assets/images/img1.png";
 import img2 from "../assets/images/img2.png";
@@ -41,23 +41,6 @@ export function useReviewPanel(selectedItems: SelectedItem[]) {
   const [checkoutStatus, setCheckoutStatus] = useState<"idle" | "success">(
     "idle",
   );
-
-  const getItemPrice = (
-    productId: string,
-    quantity: number,
-  ): { normal: number; active: number } => {
-    if (productId === "cam-pan-v3" && quantity === 2) {
-      return { normal: 57.98, active: 47.98 };
-    }
-
-    const p = products.find((prod) => prod.id === productId);
-    if (!p) return { normal: 0, active: 0 };
-
-    return {
-      normal: p.priceNormal * quantity,
-      active: p.priceActive * quantity,
-    };
-  };
 
   const activeSelectedItems = selectedItems.filter(
     (item) => item.quantity > 0,

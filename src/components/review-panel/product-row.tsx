@@ -1,8 +1,8 @@
 import { Wifi } from "lucide-react";
-import { getProductImage } from "@/src/hooks/use-review-panel";
-import { Product, SelectedItem } from "@/src/types";
+import { getProductImage } from "../../hooks/use-review-panel";
+import { Product, SelectedItem } from "../../types";
 
-interface Props {
+interface ReviewItemRowProps {
   product: Product;
   item?: SelectedItem;
   normal: number;
@@ -22,7 +22,7 @@ export const ReviewItemRow = ({
   active,
   type,
   onUpdateQuantity,
-}: Props) => {
+}: ReviewItemRowProps) => {
   const isPlan = type === "plan";
 
   return (

@@ -1,11 +1,11 @@
 import { Camera } from "lucide-react";
 
-import { ProductCard } from "../product-card/ProductCard";
-import { products } from "../../data/products";
+import { ProductCard } from "../product-card";
+import { getProductsByStep } from "../../data/products";
 import { SelectedItem } from "../../types";
-import { AccordionStep } from "../AccordionStep";
+import { AccordionStep } from "../accordion-step";
 
-interface Props {
+interface CamerasStepProps {
   isOpen: boolean;
   onToggle: () => void;
   selectedCount: number;
@@ -29,7 +29,7 @@ export function CamerasStep({
   onActiveVariantChange,
   onUpdateQuantity,
   onNext,
-}: Props) {
+}: CamerasStepProps) {
   return (
     <AccordionStep
       stepNumber={1}
@@ -43,19 +43,16 @@ export function CamerasStep({
       onNext={onNext}
     >
       <div className="grid gap-4 mt-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2">
-        {products
-          .filter((p) => p.stepId === 1)
-          .map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              selectedItems={selectedItems}
-              activeVariantId={activeVariants[product.id] || "white"}
-              onActiveVariantChange={onActiveVariantChange}
-              onUpdateQuantity={onUpdateQuantity}
-             
-            />
-          ))}
+        {getProductsByStep(1).map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            selectedItems={selectedItems}
+            activeVariantId={activeVariants[product.id] || "white"}
+            onActiveVariantChange={onActiveVariantChange}
+            onUpdateQuantity={onUpdateQuantity}
+          />
+        ))}
       </div>
     </AccordionStep>
   );

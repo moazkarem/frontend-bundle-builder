@@ -1,8 +1,8 @@
 import { Shield } from "lucide-react";
 
-import { products } from "../../data/products";
+import { getProductsByStep } from "../../data/products";
 import { SelectedItem } from "../../types";
-import { AccordionStep } from "../AccordionStep";
+import { AccordionStep } from "../accordion-step";
 import { PlanOptionCard } from "./plan-card";
 
 interface PlanStepProps {
@@ -39,22 +39,20 @@ export function PlanStep({
       onNext={onNext}
     >
       <div className="grid grid-cols-1 gap-3.5 mt-2">
-        {products
-          .filter((p) => p.stepId === 2)
-          .map((product) => {
-            const isSelected = selectedItems.some(
-              (item) => item.productId === product.id && item.quantity > 0,
-            );
+        {getProductsByStep(2).map((product) => {
+          const isSelected = selectedItems.some(
+            (item) => item.productId === product.id && item.quantity > 0,
+          );
 
-            return (
-              <PlanOptionCard
-                key={product.id}
-                product={product}
-                isSelected={isSelected}
-                onSelect={() => onUpdateQuantity(product.id, undefined, 1)}
-              />
-            );
-          })}
+          return (
+            <PlanOptionCard
+              key={product.id}
+              product={product}
+              isSelected={isSelected}
+              onSelect={() => onUpdateQuantity(product.id, undefined, 1)}
+            />
+          );
+        })}
       </div>
     </AccordionStep>
   );

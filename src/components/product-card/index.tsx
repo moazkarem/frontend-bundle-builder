@@ -5,7 +5,7 @@ import { ColorVariantSelector } from "./color-variant";
 import { QuantityStepper } from "./quantity";
 import { PriceDisplay } from "./price-display";
 
-interface Props {
+interface ProductCardProps {
   product: Product;
   selectedItems: SelectedItem[];
   activeVariantId: string;
@@ -25,7 +25,7 @@ export const ProductCard = ({
   onActiveVariantChange,
   onUpdateQuantity,
   className = "",
-}: Props) => {
+}: ProductCardProps) => {
   const {
     hasVariants,
     currentVariantQuantity,

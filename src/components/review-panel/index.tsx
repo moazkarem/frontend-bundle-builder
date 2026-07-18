@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useReviewPanel } from "@/src/hooks/use-review-panel";
-import { SelectedItem } from "@/src/types";
+import { useReviewPanel } from "../../hooks/use-review-panel";
+import { SelectedItem } from "../../types";
 import { PanelHeader } from "./panel-header";
 import { EmptyState } from "./empty-state";
 import { CategorySection } from "./category-section";
@@ -8,7 +8,7 @@ import { ShippingRow } from "./shipping-row";
 import { FooterTotals } from "./footer";
 
 
-interface Props {
+interface ReviewPanelProps {
   selectedItems: SelectedItem[];
   activeVariants: Record<string, string>;
   onUpdateQuantity: (
@@ -24,7 +24,7 @@ export const ReviewPanel = ({
   selectedItems,
   onUpdateQuantity,
   onSave,
-}:Props) => {
+}: ReviewPanelProps) => {
   const {
     checkoutStatus,
     activeSelectedItems,

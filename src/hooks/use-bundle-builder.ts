@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { products } from "../data/products";
+import { products, getItemPrice } from "../data/products";
 import { SelectedItem } from "../types";
 
 
@@ -218,14 +218,10 @@ export function useBundleBuilder() {
   const getActiveCartTotal = () => {
     return selectedItems
       .filter((item) => item.quantity > 0)
-      .reduce((sum, item) => {
-      
-        if (item.productId === "cam-pan-v3" && item.quantity === 2) {
-          return sum + 47.98;
-        }
-        const p = products.find((pr) => pr.id === item.productId);
-        return sum + (p ? p.priceActive * item.quantity : 0);
-      }, 0);
+      .reduce(
+        (sum, item) => sum + getItemPrice(item.productId, item.quantity).active,
+        0,
+      );
   };
 
   return {

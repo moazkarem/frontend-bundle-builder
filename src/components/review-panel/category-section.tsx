@@ -2,7 +2,7 @@ import { products } from "../../data/products";
 import { SelectedItem } from "../../types";
 import { ReviewItemRow } from "./product-row";
 
-interface Props {
+interface CategorySectionProps {
   stepId: number;
   name: string;
   items: SelectedItem[];
@@ -23,7 +23,7 @@ export const CategorySection = ({
   items,
   getItemPrice,
   onUpdateQuantity,
-}: Props) => {
+}: CategorySectionProps) => {
   const isPlanCategory = stepId === 2;
 
   return (
@@ -41,6 +41,7 @@ export const CategorySection = ({
             const { normal, active } = getItemPrice(item.productId, 1);
             return (
               <ReviewItemRow
+                key={`${item.productId}-${item.variantId ?? "default"}`}
                 type="plan"
                 product={product}
                 normal={normal}
@@ -56,6 +57,7 @@ export const CategorySection = ({
 
           return (
             <ReviewItemRow
+              key={`${item.productId}-${item.variantId ?? "default"}`}
               type="product"
               product={product}
               item={item}

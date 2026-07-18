@@ -9,7 +9,6 @@ interface UseProductCardParams {
 interface UseProductCardResult {
   hasVariants: boolean;
   currentVariantQuantity: number;
-  totalQuantity: number;
   isSelected: boolean;
   activeVariantColor: string | undefined;
   getVariantQuantity: (variantId: string) => number;
@@ -46,7 +45,6 @@ export function useProductCard({
   return {
     hasVariants,
     currentVariantQuantity,
-    totalQuantity,
     isSelected,
     activeVariantColor,
     getVariantQuantity,

@@ -1,5 +1,28 @@
 import { Product } from '../types';
 
+export interface ItemPrice {
+  normal: number;
+  active: number;
+}
+
+export function getProductsByStep(stepId: number): Product[] {
+  return products.filter((p) => p.stepId === stepId);
+}
+
+export function getItemPrice(productId: string, quantity: number): ItemPrice {
+  if (productId === 'cam-pan-v3' && quantity === 2) {
+    return { normal: 57.98, active: 47.98 };
+  }
+
+  const p = products.find((prod) => prod.id === productId);
+  if (!p) return { normal: 0, active: 0 };
+
+  return {
+    normal: p.priceNormal * quantity,
+    active: p.priceActive * quantity,
+  };
+}
+
 export const products: Product[] = [
   // STEP 1: CAMERAS
   {

@@ -1,7 +1,7 @@
 import { MobileCartBar } from "./components/mobile-cart-bar";
 import { MobileSummaryDrawer } from "./components/mobile-summary-drawer";
 import { ReviewPanel } from "./components/review-panel";
-import { Toast } from "./components/Toast";
+import { Toast } from "./components/toast";
 import { CamerasStep } from "./components/steps/camera-step";
 import { PlanStep } from "./components/steps/plan-step";
 import { ProtectionStep } from "./components/steps/protection-step";
